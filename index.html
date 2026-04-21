@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeremy Apparel — Streetwear Elite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #050505; color: white; font-family: 'Montserrat', sans-serif; }
+    .gold-text { color: #D4AF37; }
+    .gold-bg { background-color: #D4AF37; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; letter-spacing: 5px; text-transform: uppercase; font-style: italic; margin-bottom: 2rem; text-align: center; color: #D4AF37; }
+    
+    .product-card { border: 1px solid #1a1a1a; background: #0a0a0a; transition: 0.5s; border-radius: 8px; overflow: hidden; text-align: center; }
+    .product-card:hover { border-color: #D4AF37; }
+
+    .popup-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+    .popup-content { background: #111; border: 1px solid #333; padding: 30px; width: 100%; max-width: 450px; border-radius: 10px; }
+
+    .video-reel { height: 450px; background: #111; border-radius: 15px; position: relative; overflow: hidden; border: 1px solid #222; }
+    .video-reel video { width: 100%; height: 100%; object-fit: cover; }
+    
+    .review-card { background: #0a0a0a; border: 1px solid #1a1a1a; padding: 20px; border-radius: 10px; text-align: center; }
+    .star-rating { color: #facc15; font-size: 12px; margin-bottom: 10px; }
+
+    /* AI Chat UI Styles */
+    #chat-window { transition: all 0.3s ease; box-shadow: 0 10px 50px rgba(0,0,0,0.8); }
+    .chat-bubble-ai { background: #1a1a1a; color: #ccc; padding: 8px 12px; border-radius: 15px 15px 15px 0; max-width: 85%; align-self: flex-start; }
+    .chat-bubble-user { background: #D4AF37; color: black; padding: 8px 12px; border-radius: 15px 15px 0 15px; max-width: 85%; align-self: flex-end; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <nav class="fixed w-full z-50 flex justify-between items-center px-10 py-5 bg-black/80 backdrop-blur-lg border-b border-zinc-900">
+    <div class="text-xl font-cormorant tracking-[4px] uppercase gold-text font-bold">Jeremy Apparel</div>
+    <div class="hidden md:flex gap-8 text-[10px] font-bold uppercase tracking-widest">
+        <a href="#hoodies" class="hover:text-[#D4AF37]">Hoodies</a>
+        <a href="#tshirts" class="hover:text-[#D4AF37]">T-Shirts</a>
+        <a href="#watch-shop" class="hover:text-[#D4AF37]">Watch & Shop</a>
+        <a href="#reviews" class="hover:text-[#D4AF37]">Reviews</a>
+    </div>
+  </nav>
+
+  <section class="h-[75vh] flex flex-col justify-center items-center text-center px-4 pt-20" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1600'); background-size: cover; background-position: center;">
+    <h1 class="text-7xl md:text-9xl font-light tracking-[15px] uppercase mb-8">Jeremy</h1>
+    <a href="#hoodies" class="gold-bg text-black px-12 py-4 text-[11px] font-bold uppercase tracking-widest hover:bg-white transition">Shop Now</a>
+  </section>
+
+  <section id="watch-shop" class="py-24 bg-zinc-950 px-6">
+    <div class="max-w-7xl mx-auto text-center">
+        <h2 class="section-title">Watch & Shop</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="video-reel"><video muted loop autoplay playsinline src="https://www.w3schools.com/html/mov_bbb.mp4"></video></div>
+            <div class="video-reel"><video muted loop autoplay playsinline src="https://www.w3schools.com/html/movie.mp4"></video></div>
+            <div class="video-reel"><video muted loop autoplay playsinline src="https://www.w3schools.com/html/mov_bbb.mp4"></video></div>
+            <div class="video-reel"><video muted loop autoplay playsinline src="https://www.w3schools.com/html/movie.mp4"></video></div>
+        </div>
+    </div>
+  </section>
+
+  <section id="hoodies" class="py-24 px-6 max-w-7xl mx-auto">
+    <h2 class="section-title">The Hoodies</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6" id="h-grid"></div>
+  </section>
+
+  <section id="tshirts" class="py-24 px-6 max-w-7xl mx-auto border-t border-zinc-900">
+    <h2 class="section-title">Essential Tees</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6" id="t-grid"></div>
+  </section>
+
+  <section id="reviews" class="py-24 px-6 bg-zinc-950 border-t border-zinc-900">
+    <div class="max-w-7xl mx-auto text-center">
+        <h2 class="section-title italic">Customers are saying</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+            <div class="review-card">
+                <div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="text-xs italic text-zinc-400 mb-6">"Fitting on point and fabric quality is amazing. Best brand in Karachi!"</p>
+                <div class="flex items-center justify-center gap-3">
+                    <img src="https://i.pravatar.cc/150?u=3" class="w-10 h-10 rounded-full grayscale">
+                    <div class="text-left text-[10px] uppercase font-bold">Wali Ahmed <span class="block text-zinc-600 font-light">Verified Buyer</span></div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="text-xs italic text-zinc-400 mb-6">"Best streetwear brand for hoodies in Pakistan. Love the vibe!"</p>
+                <div class="flex items-center justify-center gap-3">
+                    <img src="https://i.pravatar.cc/150?u=1" class="w-10 h-10 rounded-full grayscale">
+                    <div class="text-left text-[10px] uppercase font-bold">Osama <span class="block text-zinc-600 font-light">Verified Buyer</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <footer class="py-16 bg-black border-t border-zinc-900 text-center">
+    <p class="text-[8px] text-zinc-800 tracking-[5px] uppercase">© 2026 Jeremy Apparel | Karachi</p>
+  </footer>
+
+  <div id="orderModal" class="popup-overlay">
+    <div class="popup-content">
+      <h3 class="gold-text text-2xl mb-6 italic">Order Details</h3>
+      <p id="order-item" class="text-xs text-zinc-500 mb-4 uppercase"></p>
+      <input type="text" id="name" placeholder="Full Name" class="w-full bg-zinc-900 p-3 mb-3 border border-zinc-800 text-white outline-none">
+      <input type="text" id="phone" placeholder="WhatsApp Number" class="w-full bg-zinc-900 p-3 mb-3 border border-zinc-800 text-white outline-none">
+      <textarea id="address" placeholder="Complete Address" class="w-full bg-zinc-900 p-3 mb-6 border border-zinc-800 text-white outline-none" rows="3"></textarea>
+      <button onclick="confirmOrder()" class="gold-bg text-black w-full py-4 font-bold uppercase tracking-widest hover:bg-white transition">Send to WhatsApp</button>
+      <button onclick="closeModal()" class="w-full text-zinc-600 mt-4 text-[10px] uppercase tracking-widest">Cancel</button>
+    </div>
+  </div>
+
+  <div id="chat-icon" class="fixed bottom-6 right-6 gold-bg text-black p-4 rounded-full shadow-2xl cursor-pointer z-[100] w-14 h-14 flex items-center justify-center hover:scale-110 transition">
+    <i class="fas fa-comment-dots text-2xl"></i>
+  </div>
+
+  <div id="chat-window" class="fixed bottom-24 right-6 w-80 h-[450px] bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl z-[100] hidden flex flex-col overflow-hidden">
+    <div class="gold-bg p-4 flex justify-between items-center text-black font-bold uppercase text-[10px] tracking-widest">
+        <span>Jeremy AI Expert</span>
+        <i class="fas fa-times cursor-pointer" onclick="toggleChat()"></i>
+    </div>
+    <div id="chat-content" class="flex-1 p-4 overflow-y-auto text-[11px] space-y-4 flex flex-col bg-black">
+        <div class="chat-bubble-ai">Salam! Main Jeremy AI assistant hoon. Main Karachi mein delivery aur orders mein aapki madad kar sakta hoon.</div>
+    </div>
+    <div class="p-3 border-t border-zinc-900 bg-black flex gap-2">
+        <input type="text" id="user-msg" placeholder="Ask anything..." class="flex-1 bg-zinc-900 p-2 text-xs outline-none border border-zinc-800 rounded text-white focus:border-[#D4AF37]">
+        <button onclick="sendToAI()" class="gold-text"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script>
+    // Data Loading
+    const hData = [
+      { n: "Signature Black Hoodie", p: "4,500", i: "https://images.unsplash.com/photo-1556821840-3a63f95609a7" },
+      { n: "Urban Grey Hoodie", p: "4,500", i: "https://images.unsplash.com/photo-1578587018452-892bacefd3f2" },
+      { n: "Shadow Street Hoodie", p: "4,500", i: "https://images.unsplash.com/photo-1521223890158-f9f7c3d5d50d" },
+      { n: "Winter Core Hoodie", p: "4,500", i: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea" }
+    ];
+    const tData = [
+      { n: "Classic White Tee", p: "1,800", i: "https://images.unsplash.com/photo-1521572267360-ee07295a5695" },
+      { n: "Street Black Tee", p: "1,800", i: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c" }
+    ];
+
+    function fillGrid(data, containerId) {
+      const container = document.getElementById(containerId);
+      data.forEach(p => {
+        container.innerHTML += `<div class="product-card p-4">
+            <img src="${p.i}?w=600" class="h-64 w-full object-cover mb-4 rounded">
+            <h3 class="text-[9px] uppercase font-bold tracking-widest">${p.n}</h3>
+            <p class="gold-text text-xs">PKR ${p.p}</p>
+            <button onclick="openForm('${p.n}')" class="mt-4 gold-bg text-black text-[9px] font-bold px-6 py-2 uppercase tracking-widest">Order Now</button>
+        </div>`;
+      });
+    }
+    fillGrid(hData, 'h-grid'); fillGrid(tData, 't-grid');
+
+    let selectedItem = "";
+    function openForm(n) { selectedItem = n; document.getElementById('order-item').innerText = "Ordering: " + n; document.getElementById('orderModal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('orderModal').style.display = 'none'; }
+    
+    function confirmOrder() {
+      const name = document.getElementById('name').value, phone = document.getElementById('phone').value, addr = document.getElementById('address').value;
+      if(!name || !phone || !addr) return alert("Details bharen!");
+      window.open(`https://wa.me/923480277025?text=NEW ORDER: ${selectedItem}%0ABy: ${name}%0APhone: ${phone}%0AAddress: ${addr}`, '_blank');
+      closeModal();
+    }
+
+    // AI Chat System
+    function toggleChat() { document.getElementById('chat-window').classList.toggle('hidden'); }
+    
+    async function sendToAI() {
+        const input = document.getElementById('user-msg'), content = document.getElementById('chat-content');
+        if(!input.value) return;
+        const msg = input.value;
+        content.innerHTML += `<div class="chat-bubble-user">${msg}</div>`;
+        input.value = "";
+        content.scrollTop = content.scrollHeight;
+
+        try {
+            // Yeh fetch call aapke Cloud (Vercel) se connect karegi
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: msg })
+            });
+            const data = await res.json();
+            content.innerHTML += `<div class="chat-bubble-ai">${data.reply}</div>`;
+        } catch (e) {
+            content.innerHTML += `<div class="chat-bubble-ai">Abhi humara 24/7 server setup ho raha hai. Aap fori jawab ke liye WhatsApp par message kar sakte hain!</div>`;
+        }
+        content.scrollTop = content.scrollHeight;
+    }
+    document.getElementById('chat-icon').addEventListener('click', toggleChat);
+  </script>
+</body>
+</html>
